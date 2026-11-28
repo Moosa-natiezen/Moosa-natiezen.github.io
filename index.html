@@ -3,45 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moosa</title>
+  <title>Muhammad Moosa Qureshi — Systems Architect & AI Builder</title>
+  <meta name="description" content="Computer Science undergraduate in İzmir, Türkiye. Founder of S.A.F, building multimodal computer vision, MCP agent guardrails, QNX 8.0 RTOS systems, and zero-trust FinTech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg: #ffffff; --text: #1f2328; --muted: #57606a; --accent: #0969da; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #0d1117; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #0f172a;
+      --link: #0369a1;
+      --badge-bg: #f1f5f9;
+      --badge-text: #334155;
+      --status: #10b981;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
     }
+
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #0f1623;
+      --surface-hover: #151e30;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --link: #38bdf8;
+      --badge-bg: #131c2e;
+      --badge-text: #cbd5e1;
+      --status: #10b981;
+      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.7; max-width: 700px; margin: 72px auto; padding: 0 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.68;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 88px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    header { display: flex; justify-content: flex-end; gap: 18px; font-size: 0.9rem; margin-bottom: 48px; }
-    header a { color: var(--muted); text-decoration: none; }
-    header a:hover { color: var(--text); }
-    h1 { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 20px; }
-    .bio img {
-      float: right; width: 175px; height: 210px; object-fit: cover;
-      border-radius: 6px; margin: 4px 0 16px 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 56px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
     }
-    p { margin-bottom: 16px; font-size: 0.98rem; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { padding-left: 20px; margin-top: 12px; }
-    li { margin-bottom: 6px; font-size: 0.96rem; }
-    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(128,128,128,0.2); font-size: 0.9rem; display: flex; gap: 18px; }
+
+    .brand-tag {
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    /* Hero / Bio */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.18;
+      margin-bottom: 24px;
+    }
+
+    .bio-wrapper::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    .avatar {
+      float: right;
+      width: 176px;
+      height: 214px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin: 4px 0 18px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    a.inline-link {
+      color: var(--link);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    a.inline-link:hover {
+      border-bottom-color: var(--link);
+    }
+
+    .focus-list {
+      list-style: none;
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .focus-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .focus-list li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    section {
+      margin-top: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .section-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Selected Builds Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .project-arrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translate(2px, -2px);
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.71rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Contact Box */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .email-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .email-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
+    .copy-btn {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 32px 18px 64px;
+      }
+      header {
+        margin-bottom: 36px;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+      .avatar {
+        float: none;
+        display: block;
+        width: 148px;
+        height: 176px;
+        margin: 0 0 20px 0;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
-    <a href="#about">about</a>
-    <a href="#projects">projects</a>
-    <a href="#writing">writing</a>
-    <a href="cv.pdf">cv</a>
+    <span class="brand-tag">moosa-natiezen.github.io</span>
+    <nav>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">☾</button>
+    </nav>
   </header>
 
   <main id="about">
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span>İzmir, Türkiye (UTC+3) · Open to SWE &amp; AI Engineering</span>
+    </div>
+
     <h1>Muhammad Moosa Qureshi</h1>
-    <div class="bio">
-      <img src="Avatar.jpg" alt="Muhammad Moosa Qureshi" />
+
+    <div class="bio-wrapper">
+      <img src="Avatar.jpg" alt="Muhammad Moosa Qureshi" class="avatar" />
       <p>
         Hi! I am a Computer Science undergraduate in İzmir, Türkiye, and the founder of
         <strong>S.A.F (South Asian Fitness)</strong>, where I build real-time computer vision
@@ -49,24 +441,183 @@
       </p>
       <p>
         My background is grounded in algorithmic problem-solving, global mathematics competition
-        rankings, and end-to-end systems engineering—from multimodal vision pipelines to
-        zero-trust financial ledgers and retrieval-augmented generation (RAG) architectures.
+        rankings, and end-to-end systems engineering—spanning multimodal vision pipelines,
+        deterministic MCP guardrails for AI coding agents, QNX 8.0 real-time operating systems,
+        and zero-trust financial ledgers.
       </p>
-      <p>My current engineering and research work revolves around:</p>
-      <ul id="projects">
+      <p>My current engineering and hackathon work revolves around:</p>
+      <ul class="focus-list">
         <li><strong>Multimodal Computer Vision</strong> &amp; spatial food-density estimation (S.A.F)</li>
-        <li><strong>Hybrid RAG &amp; Personal Knowledge Graphs</strong> using pgvector and Qdrant</li>
-        <li><strong>Zero-Trust FinTech Architecture</strong> with atomic double-entry ledgers</li>
-        <li><strong>Cloud-Native Infrastructure</strong> provisioned via Terraform on AWS</li>
+        <li><strong>Agentic Guardrails &amp; Atlassian MCP</strong> via SpecGuard MCP (Codegeist 2026)</li>
+        <li><strong>Real-Time Microkernel Systems</strong> on QNX Neutrino RTOS 8.0 &amp; QEMU</li>
+        <li><strong>Zero-Trust FinTech &amp; Cloud Infrastructure</strong> with double-entry ledgers and AWS Terraform</li>
       </ul>
     </div>
   </main>
 
+  <section id="projects">
+    <div class="section-header">
+      <h2>Selected Systems &amp; Hackathon Builds</h2>
+      <span class="section-meta">06 shipped</span>
+    </div>
+
+    <div class="projects-grid">
+      <a class="project-card" href="https://github.com/Moosa-natiezen/SouthAsianFitness_SAAS" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">S.A.F — South Asian Fitness</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            AI macro-tracking SaaS calculating real-time lipid retention, dough lamination, and density across South Asian cuisine.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">FastAPI</span>
+          <span class="tag">Next.js</span>
+          <span class="tag">DeepSeek Vision</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Moosa-natiezen/codegeist-2026" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">SpecGuard MCP</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            Serverless Atlassian Forge &amp; MCP guardrail engine scoring AI agent code against Jira specs, Confluence ADRs, and Teamwork Graph.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Atlassian Forge</span>
+          <span class="tag">rovo:mcp</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Moosa-natiezen/QNX-GlobalHackathon" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">QNX 8.0 Real-Time Systems</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            Embedded real-time software targeting QNX Neutrino RTOS 8.0 with qcc cross-compilation, microkernel IPC, and QEMU automation.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">QNX RTOS 8.0</span>
+          <span class="tag">C / C++</span>
+          <span class="tag">QEMU</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Moosa-natiezen/silo-breaker" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">Silo Breaker</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            Always-on personal AI knowledge graph autonomously synthesizing cross-domain research insights over long horizons.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Nemotron</span>
+          <span class="tag">pgvector</span>
+          <span class="tag">Next.js 16</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Moosa-natiezen/Shenzhen-FinTech-SF-Assistant" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">Shenzhen FinTech Assistant</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            Zero-trust cross-border student finance engine with atomic BigInt double-entry ledger locks and AES-256-GCM encryption.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Next.js 16</span>
+          <span class="tag">Neon Postgres</span>
+          <span class="tag">Drizzle</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/Moosa-natiezen/aws-three-tier-app" target="_blank" rel="noopener">
+        <div>
+          <div class="project-top">
+            <span class="project-title">Three-Tier AWS Infrastructure</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">
+            Multi-environment Terraform IaC provisioning isolated VPCs, private-subnet Lambda, API Gateway, and CloudFront CDN.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">Terraform</span>
+          <span class="tag">AWS VPC</span>
+          <span class="tag">IAM</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <h2>Contact</h2>
+      <span class="section-meta">direct</span>
+    </div>
+    <div class="contact-bar">
+      <div class="email-group">
+        <a class="email-link" href="mailto:mmoosaqureshi@gmail.com">mmoosaqureshi@gmail.com</a>
+        <button class="copy-btn" id="copyEmail" type="button">copy</button>
+      </div>
+      <span class="section-meta">Always happy to talk systems, AI, or startups.</span>
+    </div>
+  </section>
+
   <footer>
-    <a href="https://github.com/Moosa-natiezen">github</a>
-    <a href="https://www.linkedin.com/in/muhammad-moosa-qureshi-548691207/">linkedin</a>
-    <a href="mmoosaqureshi@gmail.com">email</a>
-    <a href="cv.pdf">cv</a>
+    <div class="footer-links">
+      <a href="https://github.com/Moosa-natiezen" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">linkedin</a>
+      <a href="mailto:mmoosaqureshi@gmail.com">mmoosaqureshi@gmail.com</a>
+    </div>
+    <span class="footer-note">Built in İzmir</span>
   </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      toggleBtn.textContent = theme === "dark" ? "☀" : "☾";
+    }
+
+    applyTheme(savedTheme || (systemDark ? "dark" : "light"));
+
+    toggleBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", next);
+      applyTheme(next);
+    });
+
+    const copyBtn = document.getElementById("copyEmail");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("mmoosaqureshi@gmail.com");
+        copyBtn.textContent = "copied!";
+        setTimeout(() => (copyBtn.textContent = "copy"), 1800);
+      } catch {
+        copyBtn.textContent = "mmoosaqureshi@gmail.com";
+      }
+    });
+  </script>
 </body>
 </html>
